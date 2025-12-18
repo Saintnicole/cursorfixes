@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Reusable Pricing Card</title>
+
+    <style>
+        body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 40px;
+        }
+
+        .pricing-card {
+        width: 300px;
+        margin: auto;
+        background-color: #fff;
+        box-shadow: 0 0 10px #ccc;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: left;
+        }
+
+        .pricing-title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        }
+
+        .pricing-price {
+        font-size: 18px;
+        color: green;
+        margin-bottom: 15px;
+        }
+
+        .pricing-features {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 20px;
+        }
+
+        .pricing-features li {
+        padding: 6px 0;
+        border-bottom: 1px solid #eee;
+        }
+
+        .pricing-btn {
+        background: blue;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        border-radius: 4px;
+        }
+
+        .pricing-btn:hover {
+        background: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="app"></div>
+
+    <script>
+        function Card(title, price, features) {
+        const card = document.createElement("div");
+        card.className = "pricing-card";
+
+        card.innerHTML = `
+            <div class="pricing-title">${title}</div>
+            <div class="pricing-price">${price}</div>
+            <ul class="pricing-features">
+            ${features.map(feature => `<li>${feature}</li>`).join("")}
+            </ul>
+            <button class="pricing-btn">Start Trial</button>
+        `;
+
+        return card;
+        }
+
+        // TESTING THE COMPONENT
+        const app = document.getElementById("app");
+
+        const basicPlan = Card(
+        "Basic Plan",
+        "$9.99 / month",
+        ["1 GB Storage", "Basic Support", "All Core Features"]
+        );
+
+        app.appendChild(basicPlan);
+    </script>
+
+</body>
+</html>
